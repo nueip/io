@@ -1,7 +1,7 @@
 {
-    "name": "marshung/io",
+    "name": "nueip/io",
     "description": "Import and Export Builder",
-    "homepage": "https://github.com/marshung24/io",
+    "homepage": "https://github.com/nueip/io",
     "type": "library",
     "license": "MIT",
     "authors": [
@@ -16,5 +16,8 @@
     "minimum-stability": "stable",
     "require": {
         "nueip/phpspreadsheet-helper": "^1.1"
+    },
+    "replace": {
+        "marshung/io": "self.version"
     }
 }
