@@ -369,6 +369,12 @@ class ExcelBuilder
         // 參數工作表設定
         $this->optionBuilder();
 
+        // 預設樣式先套用：PhpSpreadsheet 5.x 寫入以 = 開頭的字串時會替該格另建 quotePrefix 樣式，之後才改的預設樣式套不到它
+        // 欄寬列高綁在當下的工作表，仍留給 styleBuilder 設定
+        $spreadsheet = $this->_builder->getSpreadsheet();
+        $defaultStyle = array_diff_key($this->_style->getDefault(), ['width' => true, 'height' => true]);
+        \marshung\io\builder\ExcelStyleBuilder::setExcelDefaultStyle($defaultStyle, $spreadsheet);
+
         // 標題建構
         $this->titleBuilder();
 
