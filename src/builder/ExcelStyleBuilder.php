@@ -76,7 +76,7 @@ class ExcelStyleBuilder
             'string' => \PhpOffice\PhpSpreadsheet\Style\NumberFormat::FORMAT_TEXT,
             'number' => \PhpOffice\PhpSpreadsheet\Style\NumberFormat::FORMAT_NUMBER,
             'number_00' => \PhpOffice\PhpSpreadsheet\Style\NumberFormat::FORMAT_NUMBER_00,
-            'date' => \PhpOffice\PhpSpreadsheet\Style\NumberFormat::FORMAT_DATE_YYYYMMDD,
+            'date' => 'yyyy-mm-dd',
             'time' => \PhpOffice\PhpSpreadsheet\Style\NumberFormat::FORMAT_DATE_TIME6,
             'datetime' => 'YYYY\-MM\-DD\ HH:MM:SS',
         )
