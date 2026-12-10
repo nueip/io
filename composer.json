@@ -15,7 +15,7 @@
     },
     "minimum-stability": "stable",
     "require": {
-        "nueip/phpspreadsheet-helper": "^1.1"
+        "nueip/phpspreadsheet-helper": "^1.2"
     },
     "replace": {
         "marshung/io": "self.version"
