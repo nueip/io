@@ -686,6 +686,12 @@ abstract class Config
                 // 匯入資料解析 - 複雜模式欄位合併之資料平移處理
                 $this->contentDataShift4Complex($row);
 
+                // 每列欄數等於工作表最寬的欄數；少於範本表示使用者刪了欄位，array_combine() 會失敗、整列變成 null
+                // code 接續 optionDecode() 範本版本過舊的 404001、404002；呼叫端可依 code 換成自己的語系訊息
+                if (sizeof($row) < $templateSize) {
+                    throw new \Exception('The columns do not match the template, please re-download the template!', 404003);
+                }
+
                 $row = array_slice($row, 0, $templateSize);
                 $row = array_combine($templateKey, $row);
 
